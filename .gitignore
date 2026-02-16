@@ -1,0 +1,34 @@
+# Node dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build / coverage outputs
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+
+# Runtime / tooling caches
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Env files (keep a checked-in example if you use one)
+.env
+.env.*
+!.env.example
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

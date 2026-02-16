@@ -1,0 +1,14 @@
+{
+  "name": "lark-openclaw-plugin",
+  "version": "0.1.0",
+  "description": "OpenClaw Gateway plugin for Lark/Feishu Docs: load doc context on start, append conversation on end",
+  "main": "./index.js",
+  "type": "module",
+  "dependencies": {
+    "axios": "^1.13.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+

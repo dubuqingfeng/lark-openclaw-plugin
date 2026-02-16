@@ -1,0 +1,81 @@
+{
+  "id": "lark-openclaw-plugin",
+  "name": "Lark OpenClaw Plugin",
+  "description": "Lark/Feishu docs context loader + conversation append via lifecycle hooks",
+  "version": "0.1.0",
+  "kind": "lifecycle",
+  "main": "./index.js",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "lark": {
+        "type": "object",
+        "properties": {
+          "authMode": {
+            "type": "string",
+            "description": "app | token"
+          },
+          "apiBaseUrl": {
+            "type": "string",
+            "description": "Lark OpenAPI base URL (default: https://open.feishu.cn/open-apis; international: https://open.larksuite.com/open-apis)"
+          },
+          "appId": { "type": "string", "description": "Lark app_id" },
+          "appSecret": { "type": "string", "description": "Lark app_secret" },
+          "accessToken": {
+            "type": "string",
+            "description": "Optional access token used in token mode (direct Bearer token)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "read": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "maxContextChars": {
+            "type": "number",
+            "description": "Max characters of doc content to inject into prependContext"
+          }
+        },
+        "additionalProperties": false
+      },
+      "write": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "captureStrategy": {
+            "type": "string",
+            "description": "last_turn | full_session | smart"
+          },
+          "minContentLength": { "type": "number" },
+          "throttleMs": { "type": "number" },
+          "maxAppendChars": {
+            "type": "number",
+            "description": "Max characters to append to the Lark doc per agent_end"
+          },
+          "autoCreate": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean", "description": "Create a new doc when no doc link is provided" },
+              "folderToken": { "type": "string", "description": "Optional folder_token to mount the created doc" },
+              "titlePrefix": { "type": "string", "description": "Title prefix for auto-created docs" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "management": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean", "description": "Start a local HTTP management server for runtime updates" },
+          "host": { "type": "string", "description": "Bind host (default: 127.0.0.1)" },
+          "port": { "type": "number", "description": "Bind port (default: 17888)" },
+          "apiKey": { "type": "string", "description": "Optional x-api-key for management API" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  }
+}
